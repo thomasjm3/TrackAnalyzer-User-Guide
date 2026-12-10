@@ -1,0 +1,1255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <meta name="AppleTitle" content="TrackAnalyzer Help">
+    <title>TrackAnalyzer Help</title>
+    <style>
+        :root {
+            --page: #f6f7f8;
+            --surface: #ffffff;
+            --surface-muted: #eef1f3;
+            --text: #1b1f23;
+            --text-muted: #5d6975;
+            --border: #d8dee4;
+            --accent: #217346;
+            --accent-strong: #185c37;
+            --sidebar: #111820;
+            --sidebar-text: #edf2f5;
+            --sidebar-muted: #aeb8c2;
+            --shadow: 0 14px 36px rgba(20, 30, 40, 0.10);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --page: #101315;
+                --surface: #171b1f;
+                --surface-muted: #20262b;
+                --text: #eef2f5;
+                --text-muted: #aab4bd;
+                --border: #303941;
+                --accent: #5fc98a;
+                --accent-strong: #83dda5;
+                --sidebar: #0b0f12;
+                --sidebar-text: #f3f7f9;
+                --sidebar-muted: #9ca8b2;
+                --shadow: 0 18px 42px rgba(0, 0, 0, 0.36);
+            }
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            color: var(--text);
+            background: var(--page);
+            font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        }
+
+        a {
+            color: inherit;
+        }
+
+        .layout {
+            display: grid;
+            grid-template-columns: 280px minmax(0, 1fr);
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            padding: 32px 24px;
+            overflow-y: auto;
+            color: var(--sidebar-text);
+            background: var(--sidebar);
+        }
+
+        .app-icon {
+            display: block;
+            width: 128px;
+            height: 128px;
+            margin: 0 auto 16px;
+            border-radius: 22%;
+        }
+
+        .app-title {
+            margin: 0;
+            font-size: 1.45rem;
+            line-height: 1.2;
+            letter-spacing: 0;
+        }
+
+        .app-subtitle {
+            margin: 8px 0 28px;
+            color: var(--sidebar-muted);
+            font-size: 0.95rem;
+        }
+
+        .nav-list {
+            display: grid;
+            gap: 4px;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .nav-list a {
+            display: block;
+            padding: 9px 12px;
+            border-radius: 7px;
+            color: var(--sidebar-muted);
+            text-decoration: none;
+        }
+
+        .nav-list a:hover,
+        .nav-list a:focus {
+            color: var(--sidebar-text);
+            background: rgba(255, 255, 255, 0.08);
+            outline: none;
+        }
+
+        .nav-sublist {
+            display: grid;
+            gap: 2px;
+            margin: 0 0 4px;
+            padding: 0 0 0 14px;
+            list-style: none;
+        }
+
+        .nav-sublist a {
+            padding: 6px 10px;
+            font-size: 0.88rem;
+        }
+
+        .content {
+            width: min(100%, 1040px);
+            padding: 48px clamp(24px, 5vw, 72px) 72px;
+        }
+
+        .hero {
+            margin-bottom: 32px;
+            padding-bottom: 28px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .eyebrow {
+            margin: 0 0 10px;
+            color: var(--accent-strong);
+            font-size: 0.82rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        h1,
+        h2,
+        h3 {
+            line-height: 1.2;
+            letter-spacing: 0;
+        }
+
+        h1 {
+            margin: 0;
+            max-width: 760px;
+            font-size: clamp(2.2rem, 5vw, 4.1rem);
+        }
+
+        h2 {
+            margin: 0 0 16px;
+            font-size: 1.55rem;
+        }
+
+        h3 {
+            margin: 0 0 8px;
+            font-size: 1.05rem;
+        }
+
+        p {
+            margin: 0 0 14px;
+        }
+
+        .intro {
+            max-width: 760px;
+            margin-top: 18px;
+            color: var(--text-muted);
+            font-size: 1.12rem;
+        }
+
+        .quick-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+            margin-top: 28px;
+        }
+
+        .quick-card,
+        .section {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+        }
+
+        .quick-card {
+            padding: 18px;
+        }
+
+        .quick-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .section {
+            margin-top: 18px;
+            padding: 26px;
+            scroll-margin-top: 24px;
+        }
+
+        .section > p {
+            color: var(--text-muted);
+        }
+
+        .section-image {
+            display: block;
+            width: 100%;
+            height: auto;
+            margin: 18px 0 6px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+        }
+
+        .steps,
+        .feature-list,
+        .faq-list {
+            margin: 16px 0 0;
+            padding-left: 1.25rem;
+        }
+
+        .steps li,
+        .feature-list li,
+        .faq-list li {
+            margin: 8px 0;
+        }
+
+        .callout {
+            margin-top: 18px;
+            padding: 16px 18px;
+            border-left: 4px solid var(--accent);
+            border-radius: 6px;
+            background: var(--surface-muted);
+            color: var(--text);
+        }
+
+        .definition-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+            margin-top: 18px;
+        }
+
+        .definition {
+            padding: 16px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: var(--surface-muted);
+        }
+
+        .definition p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        kbd {
+            display: inline-block;
+            min-width: 1.7em;
+            padding: 2px 6px;
+            border: 1px solid var(--border);
+            border-radius: 5px;
+            background: var(--surface-muted);
+            color: var(--text);
+            font: 0.9em ui-monospace, SFMono-Regular, Menlo, monospace;
+            text-align: center;
+        }
+
+        footer {
+            margin-top: 28px;
+            color: var(--text-muted);
+            font-size: 0.92rem;
+        }
+
+        /* Map control icons (inline miniatures) */
+        .map-control-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            vertical-align: middle;
+            border: 1px solid var(--border);
+            background: var(--surface-muted);
+            margin-right: 6px;
+            flex-shrink: 0;
+        }
+
+        .icon-compass {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            position: relative;
+        }
+
+        .icon-compass svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        .icon-zoom {
+            width: 28px;
+            border-radius: 6px;
+            flex-direction: column;
+            font-size: 11px;
+            font-weight: 700;
+            line-height: 1;
+            padding: 2px 0;
+            gap: 1px;
+        }
+
+        .icon-zoom .divider {
+            width: 100%;
+            height: 1px;
+            background: var(--border);
+        }
+
+        .icon-zoom span {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 14px;
+        }
+
+        .icon-pitch {
+            width: 28px;
+            height: 50px;
+            border-radius: 6px;
+            flex-direction: column;
+            font-size: 8px;
+            padding: 3px 0;
+            gap: 2px;
+            color: var(--text-muted);
+        }
+
+        .icon-pitch .track {
+            width: 3px;
+            height: 20px;
+            background: var(--border);
+            border-radius: 2px;
+            position: relative;
+        }
+
+        .icon-pitch .thumb {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--text);
+            position: absolute;
+            top: 2px;
+            left: -2px;
+        }
+
+        .control-item {
+            display: flex;
+            align-items: flex-start;
+            margin: 10px 0;
+        }
+
+        .control-item .control-desc {
+            padding-top: 2px;
+        }
+
+        .control-item .control-desc strong {
+            display: block;
+            margin-bottom: 2px;
+        }
+
+        .control-item .control-desc p {
+            margin: 0;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Toolbar button icons */
+        .icon-toolbar {
+            width: 30px;
+            height: 26px;
+            border-radius: 5px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            vertical-align: middle;
+            border: 1px solid var(--border);
+            background: var(--surface-muted);
+            margin-right: 6px;
+            flex-shrink: 0;
+        }
+
+        .icon-toolbar svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        @media (max-width: 820px) {
+            .layout {
+                display: block;
+            }
+
+            .sidebar {
+                position: static;
+                height: auto;
+                padding: 24px;
+            }
+
+            .nav-list {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .content {
+                padding-top: 32px;
+            }
+
+            .quick-grid,
+            .definition-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 520px) {
+            body {
+                font-size: 15px;
+            }
+
+            .nav-list {
+                grid-template-columns: 1fr;
+            }
+
+            .section,
+            .quick-card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="layout">
+        <aside class="sidebar" aria-label="Help navigation">
+            <img src="AppIcon.png" alt="TrackAnalyzer" class="app-icon">
+            <h1 class="app-title">TrackAnalyzer Help</h1>
+            <p class="app-subtitle">Analyze GPX tracks with maps, elevation profiles, and route statistics.</p>
+            <nav>
+                <ul class="nav-list">
+                    <li><a href="#getting-started">Getting Started</a></li>
+                    <li><a href="#database-packages">Database Packages</a></li>
+                    <li><a href="#importing-tracks">Importing and Exporting Tracks</a></li>
+                    <li><a href="#printing-reports">Printing Track Reports</a></li>
+                    <li><a href="#creating-waypoints-routes">Creating Waypoints and Routes</a></li>
+                    <li><a href="#restore-database">Restore Database</a></li>
+                    <li><a href="#sidebar">Track Sidebar</a></li>
+                    <li>
+                        <a href="#tools">Tools</a>
+                        <ul class="nav-sublist">
+                            <li><a href="#tool-comparison-report">Comparison Report</a></li>
+                            <li><a href="#tool-join-tracks">Join Tracks</a></li>
+                            <li><a href="#tool-invert-track">Invert Track</a></li>
+                            <li><a href="#tool-smoothing-override">Elevation Plot Smoothing</a></li>
+                            <li><a href="#tool-reduce-points">Reduce Track Points</a></li>
+                            <li><a href="#tool-replace-dem">Replace Elevation with DEM</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#statistics">Statistics</a></li>
+                    <li><a href="#map-view">Map View</a></li>
+                    <li><a href="#elevation-profile">Elevation Profile</a></li>
+                    <li><a href="#data-table">Data Table</a></li>
+                    <li><a href="#faq">FAQ</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="content">
+            <header class="hero">
+                <p class="eyebrow">User Guide</p>
+                <h1>Inspect, edit, and compare your GPS tracks.</h1>
+                <p class="intro">TrackAnalyzer helps you open GPX files, review extensive track statistics, inspect and edit map location and elevation data, and view comparison reports for hikes, and other activities.</p>
+
+                <div class="quick-grid" aria-label="Common tasks">
+                    <article class="quick-card">
+                        <h3>Open a GPX File</h3>
+                        <p>Import a track from your Mac or a connected Garmin device and begin reviewing route data immediately.</p>
+                    </article>
+                    <article class="quick-card">
+                        <h3>Review the Route</h3>
+                        <p>Use the map, statistics, and elevation profile together to view distance, ascent, descent, and other statistics.</p>
+                    </article>
+                    <article class="quick-card">
+                        <h3>Edit Track Data</h3>
+                        <p>Use the map to drag gps points to change their location.  Use the Elevation Plot to drag points to change their elevations.</p>
+                    </article>
+                </div>
+            </header>
+
+            <section class="section" id="getting-started">
+                <h2>Getting Started</h2>
+                <p>Start by importing a GPX file. TrackAnalyzer reads the track points, calculates route statistics, and displays the hike on the map with an elevation profile.</p>
+                <ol class="steps">
+                    <li>Open TrackAnalyzer.</li>
+                    <li>Choose an existing GPX file or import from a supported device.</li>
+                    <li>Select a track to view its map, statistics, and elevation profile.  You can select a track from the sidebar or click on a track on the main map.</li>
+                    <li>You can edit track data by dragging a point on the main menu to change location or dragging a point on the elevation plot to change elevation.</li>
+                </ol>
+                <div class="callout">For best results, use GPX files that include timestamps and elevation data. Tracks without elevation can still be viewed, but profile and climbing statistics may be limited.</div>
+            </section>
+
+            <section class="section" id="database-packages">
+                <h2>Database Packages</h2>
+                <p>TrackAnalyzer stores each database as a macOS package with the <code>.trackdb</code> filename extension. A package is a folder that Finder presents as a single document with the TrackAnalyzer database icon. Double-click a database package in Finder to open it in TrackAnalyzer.</p>
+
+                <h3>Create a New Database</h3>
+                <p>Choose <strong>File &gt; New Database…</strong> to create an empty database and make it the active database.</p>
+                <ol class="steps">
+                    <li>Choose <strong>File &gt; New Database…</strong>.</li>
+                    <li>Enter a name for the database and select the location where you want to store it.</li>
+                    <li>Click <strong>Create</strong>. TrackAnalyzer saves any pending changes in the current database, creates a new <code>.trackdb</code> package, and switches to it.</li>
+                </ol>
+
+                <h3>Open a Different Database</h3>
+                <p>Choose <strong>File &gt; Open Database…</strong> to switch to another TrackAnalyzer database.</p>
+                <ol class="steps">
+                    <li>Choose <strong>File &gt; Open Database…</strong>.</li>
+                    <li>Select the <code>.trackdb</code> package you want to use, then click <strong>Open</strong>.</li>
+                    <li>TrackAnalyzer verifies the package, saves pending changes in the current database, and loads the selected database.</li>
+                </ol>
+                <div class="callout">The database you create or open becomes the active database and is reopened the next time TrackAnalyzer launches.</div>
+
+                <h3 style="margin-top: 20px;">Converting an Existing Database Folder</h3>
+                <p>Databases created by earlier versions of TrackAnalyzer were ordinary folders. When TrackAnalyzer opens one of these databases, it offers to convert the folder to the new package format. The conversion renames the existing folder and preserves all GPX files, metadata, and cached data inside it.</p>
+                <ol class="steps">
+                    <li>Click <strong>Select Containing Folder</strong> in the conversion dialog.</li>
+                    <li>In the file chooser, select the folder that contains your database. For example, if the database is in <strong>Documents &gt; Hiking Database</strong>, select <strong>Documents</strong>, not <strong>Hiking Database</strong>.</li>
+                    <li>Click <strong>Select Containing Folder</strong>. TrackAnalyzer converts the database and updates its saved location.</li>
+                </ol>
+                <div class="callout">The one-time containing-folder permission is required by the macOS App Sandbox so TrackAnalyzer can rename the database folder. Choosing <strong>Not Now</strong> leaves the database unchanged and it continues to work as an ordinary folder.</div>
+                <p style="margin-top: 20px;">Finder normally keeps a package's contents out of view. If troubleshooting requires access, Control-click the package and choose <strong>Show Package Contents</strong>. Avoid renaming, moving, or editing files inside the package while TrackAnalyzer is running.</p>
+            </section>
+
+            <section class="section" id="importing-tracks">
+                <h2>Importing and Exporting Tracks</h2>
+                <p>TrackAnalyzer can import GPX, XML, KML, KMZ, and GeoJSON files and export selected tracks and waypoints as GPX, KML, or GeoJSON.</p>
+
+                <h3>Importing Files</h3>
+                <p>Choose <strong>File &gt; Import File...</strong>, then select a supported file. GPX 1.1 files may contain tracks, routes, and waypoints. KML, KMZ, and RFC 7946 GeoJSON files import tracks and waypoints while preserving names, descriptions, available timestamps, elevations, colors, and solid or dashed track appearance when present.</p>
+                <ul class="feature-list">
+                    <li>An <code>.xml</code> file must contain recognizable GPX or KML formatting. TrackAnalyzer examines its contents to determine which format to use.</li>
+                    <li>KMZ files use the same object picker as other files, allowing you to select the objects you want to import.</li>
+                    <li>GeoJSON <code>.geojson</code> and <code>.json</code> files support Point, MultiPoint, LineString, MultiLineString, Feature, and FeatureCollection objects. MultiLineString segments remain in one track with their boundaries preserved. Timestamps may use <code>coordTimes</code> or Gaia GPS's fourth coordinate (<code>[longitude, latitude, elevation, unixTime]</code>). TrackAnalyzer also reads Gaia title, notes, color, hexcolor, and feature-level stroke styling.</li>
+                    <li>Polygon, MultiPolygon, GeometryCollection, and unknown geometry objects are skipped. TrackAnalyzer reports how many unsupported objects were skipped after import.</li>
+                    <li>If an imported track has no elevation data, TrackAnalyzer displays the track's name and asks whether to obtain elevations from the digital elevation model (DEM). Accepted DEM elevations are saved with the track in the TrackAnalyzer database.</li>
+                    <li>Use Garmin transfer tools when a compatible device is connected.</li>
+                </ul>
+
+                <h3>Choosing Objects to Import</h3>
+                <p>If a file contains multiple supported objects, TrackAnalyzer opens an import picker so you can choose exactly which tracks, routes, or waypoints to bring in.</p>
+                <ul class="feature-list">
+                    <li>Each row lists an object's name, type, and point count.</li>
+                    <li>Click a row to select it, hold <kbd>&#x2318;</kbd> and click to add or remove individual rows, and hold <kbd>&#x21e7;</kbd> and click to select a range.</li>
+                    <li>Use the <strong>Select all objects</strong> checkbox to select or deselect everything at once.</li>
+                    <li>The counter next to the checkbox shows how many objects are currently selected.</li>
+                </ul>
+                <p>Click <strong>Import</strong> to bring in only the selected objects. A file containing a single supported object is imported immediately without showing the picker.</p>
+
+                <h3>Exporting Files</h3>
+                <p>Select one or more tracks or waypoints in the sidebar, then choose <strong>File &gt; Export File...</strong> or press <kbd>&#x2318;</kbd><kbd>E</kbd>. TrackAnalyzer saves pending edits first and asks whether to create a GPX, KML, or GeoJSON file.</p>
+                <ul class="feature-list">
+                    <li><strong>GPX</strong> writes selected tracks as separate <code>&lt;trk&gt;</code> entries and selected waypoints as <code>&lt;wpt&gt;</code> entries in sidebar order.</li>
+                    <li><strong>KML</strong> can contain multiple tracks and waypoints. It includes names, dates when supported, calculated track metrics, coordinates, track colors and appearance, and waypoint icons and colors.</li>
+                    <li><strong>GeoJSON</strong> writes all selected objects into one RFC 7946 <code>FeatureCollection</code>. Choose general GeoJSON for standard LineString, Point, and <code>coordTimes</code> output, or Gaia GPS-compatible GeoJSON to write every track as a MultiLineString with Unix timestamps in coordinate slot four. Gaia mode preserves segment boundaries, title, notes, and color. Because Gaia's timestamp convention requires elevation in slot three, TrackAnalyzer warns when a timed point has no elevation and omits that timestamp rather than inventing an elevation.</li>
+                </ul>
+
+                <h3>Google Earth KML Compatibility</h3>
+                <p>When exporting KML, choose the version that matches where you plan to open the file:</p>
+                <ul class="feature-list">
+                    <li><strong>Google Earth Pro</strong> uses <code>gx:Track</code> and includes track-point timestamps and elevation values. Tracks are marked <code>clampToGround</code>.</li>
+                    <li><strong>Google Earth Web</strong> uses the broadly compatible <code>LineString</code> format. Elevation and timestamp data are omitted, and tracks are clamped to the ground.</li>
+                </ul>
+            </section>
+
+            <section class="section" id="printing-reports">
+                <h2>Printing Track Reports</h2>
+                <p>TrackAnalyzer can print a landscape summary of tracks highlighted in the sidebar or print a side-by-side Comparison Report.</p>
+
+                <h3>Print Selected Sidebar Tracks</h3>
+                <p>The sidebar report lists each selected track's name, date, mileage, elapsed time, elevation gain, and maximum elevation.</p>
+                <ol class="steps">
+                    <li>Select one or more tracks in the sidebar. Hold <kbd>&#x2318;</kbd> (<strong>Command</strong>) while clicking to highlight multiple tracks.</li>
+                    <li>Choose <strong>File &gt; Print...</strong> or press <kbd>&#x2318;</kbd><kbd>P</kbd>.</li>
+                    <li>Enter the title to display at the top of each report page, then click <strong>Continue</strong>. Leave the field blank to use <strong>Track Report</strong>.</li>
+                    <li>In the macOS print panel, select a printer and adjust the available print settings, then click <strong>Print</strong>.</li>
+                </ol>
+
+                <p>Tracks appear in the report in the same order as they currently appear in the sidebar, including the active sort direction. Only highlighted sidebar items are included. If an item does not have calculated track metrics, unavailable values are shown with a dash.</p>
+
+                <h3>Print a Comparison Report</h3>
+                <ol class="steps">
+                    <li>Select two or more tracks in the sidebar, then open <strong>Comparison Report</strong> from the <strong>Tools</strong> menu or the selected tracks' context menu.</li>
+                    <li>Click the printer button in the Comparison Report window's toolbar.</li>
+                    <li>Enter the title to display on the report, then click <strong>Continue</strong>. Leave the field blank to use <strong>Comparison Report</strong>.</li>
+                    <li>In the macOS print panel, select a printer and adjust the available print settings, then click <strong>Print</strong>.</li>
+                </ol>
+                <p>The printed comparison preserves the report's statistics and its emphasis for the highest and lowest values. Wide comparisons are scaled to fit landscape paper, and longer reports continue onto additional pages.</p>
+
+                <h3>Save a Report as a PDF</h3>
+                <p>From either report's macOS print panel, use the <strong>PDF</strong> menu and choose <strong>Save as PDF</strong>. Choose a filename and destination when prompted. The PDF uses the same layout as printed output.</p>
+
+                <div class="callout">Both reports use landscape orientation. The title you enter is also used as the macOS print job name.</div>
+            </section>
+
+            <section class="section" id="creating-waypoints-routes">
+                <h2>Creating Waypoints and Routes</h2>
+                <p>Use the File menu to create new waypoint and route entries directly in TrackAnalyzer. Created items are saved in the database as GPX files and appear in the sidebar with imported tracks.</p>
+
+                <h3>Create Waypoint</h3>
+                <p>Choose <strong>File &gt; Create Waypoint…</strong> to add a standalone waypoint. You can enter coordinates manually or pick a location from the map.</p>
+                <ol class="steps">
+                    <li>Choose <strong>File &gt; Create Waypoint…</strong>.</li>
+                    <li>Select <strong>Coordinates</strong> and enter latitude and longitude, or select <strong>Map</strong> and click <strong>Choose on Map</strong>.</li>
+                    <li>If choosing from the map, click the desired location. The waypoint sheet reopens with the selected coordinates filled in.</li>
+                    <li>Enter a name, choose an icon, choose a marker color, then click <strong>Create</strong>.</li>
+                </ol>
+                <p>The new waypoint is saved in the database, selected in the sidebar, and displayed on the map using the icon and color you chose.</p>
+
+                <h3>Create Route</h3>
+                <p>Choose <strong>File &gt; Create Route…</strong> to draw a new GPS track by clicking points on the map. TrackAnalyzer downloads DEM elevation for each point as you add it.</p>
+                <ol class="steps">
+                    <li>Choose <strong>File &gt; Create Route…</strong>.</li>
+                    <li>Click the map to add the first route point. Continue clicking to add more points in route order.</li>
+                    <li>Watch the route overlay for the point count and elevation fetch status. The draft route is shown as an orange line with point markers.</li>
+                    <li>When the route has at least two points and elevation downloads have finished, click <strong>Finish Route</strong>.</li>
+                    <li>Enter a name for the track and click <strong>Create</strong>.</li>
+                </ol>
+                <p>The completed route is saved as a regular track, selected in the sidebar, and included in map, statistics, elevation profile, export, comparison, and editing workflows.</p>
+
+                <div class="callout">If a DEM elevation lookup fails, the route can still be created after pending requests finish. Review the saved track in the elevation profile and adjust points manually if needed.</div>
+            </section>
+
+            <section class="section" id="restore-database">
+                <h2>Restore Database</h2>
+                <p>The <strong>Restore Database</strong> command (<strong>File &gt; Restore Database…</strong>) performs a full integrity check of every entry in the database. Use it when you suspect a track or waypoint has been incorrectly classified, has stale metrics, or has a missing or corrupt coordinate cache.</p>
+
+                <h3>What It Does</h3>
+                <p>When you choose <strong>Restore Database…</strong>, TrackAnalyzer re-reads every GPX file from disk and re-derives each entry from scratch:</p>
+                <ul class="feature-list">
+                    <li><strong>Waypoint detection</strong> — Any entry whose GPX file contains only a single GPS point (or only <code>&lt;wpt&gt;</code> waypoint elements) is reclassified as a waypoint. Its stored metrics are cleared and its waypoints array is rebuilt from the file.</li>
+                    <li><strong>Track verification</strong> — Multi-point track entries have their binary coordinate cache (<code>.coords</code> file) regenerated, their distance/elevation/time metrics recalculated using the current smoothing settings, and their geographic bounding box recomputed from all track and waypoint coordinates.</li>
+                    <li><strong>Cache cleanup</strong> — Any stale coordinate cache that belongs to a now-reclassified waypoint entry is deleted.</li>
+                </ul>
+
+                <h3>When to Use It</h3>
+                <ul class="feature-list">
+                    <li>A waypoint entry appears in the sidebar as a track (shows distance and elevation metrics instead of a waypoint summary).</li>
+                    <li>A track's statistics look incorrect and you want to recalculate everything from the original GPX file.</li>
+                    <li>You suspect a coordinate cache file is corrupt or missing.</li>
+                    <li>After manually editing GPX files outside of TrackAnalyzer.</li>
+                </ul>
+
+                <h3>How to Use It</h3>
+                <ol class="steps">
+                    <li>Choose <strong>File &gt; Restore Database…</strong> from the menu bar.</li>
+                    <li>A confirmation dialog appears explaining that the operation may take a while for large databases. Any unsaved edits are saved first. Click <strong>Restore</strong> to proceed or <strong>Cancel</strong> to abort.</li>
+                    <li>A progress bar appears over the main window showing how many entries have been processed. The app remains responsive during the restore.</li>
+                    <li>When complete, the sidebar refreshes automatically. Reclassified entries will show their corrected type and recalculated metrics.</li>
+                </ol>
+
+                <h3>Check Sidebar for Errors</h3>
+                <p>Choose <strong>File &gt; Check sidebar for Errors</strong> to verify that the sidebar and the GPX files in the database folder agree, without recalculating track metrics or rebuilding coordinate caches.</p>
+                <p>TrackAnalyzer saves pending edits before checking. It removes sidebar entries whose GPX files no longer exist and creates sidebar entries for GPX files that are present in the database folder but missing from the sidebar. A results dialog lists every correction, or confirms that no sidebar errors were found.</p>
+                <div class="callout">Use <strong>Check sidebar for Errors</strong> for a quick sidebar repair. Use <strong>Restore Database…</strong> when you also need to re-read every GPX file, correct track and waypoint classification, regenerate coordinate caches, and recalculate metrics and bounds.</div>
+
+                <h3 style="margin-top: 20px;">Restore Selected Track(s)</h3>
+                <p>Use <strong>File &gt; Restore Selected Track(s)</strong> when you only want to repair or recalculate the tracks currently selected in the sidebar. This command performs the same kind of restore work as <strong>Restore Database…</strong>, but limits the operation to the selected GPX files.</p>
+                <p>TrackAnalyzer saves any unsaved edits first, then re-reads the selected files from disk, regenerates their coordinate caches, recalculates metrics and bounds, and updates waypoint classification when needed. This is faster than restoring the full database when only one track, or a small group of tracks, needs attention.</p>
+
+                <div class="callout">Metrics are recalculated using the smoothing method and parameters currently active in <strong>Settings &gt; Track Processing</strong>. If you later change those settings, metrics will be updated automatically for affected tracks as usual.</div>
+            </section>
+
+            <section class="section" id="sidebar">
+                <h2>Track Sidebar</h2>
+                <p>The sidebar on the left side of the window lists every track in the current database. Select a track to view its route on the map, statistics, and elevation profile. The header displays the database folder name and total track count.</p>
+
+                <h3>Track List</h3>
+                <p>Each row in the sidebar shows the track name, date, and a brief metric summary (distance, elevation gain, and time) or a waypoint summary. Click a track to select it. You can also select multiple tracks for comparison reports or joining.</p>
+
+                <h3>Searching</h3>
+                <div class="control-item">
+                    <span class="icon-toolbar">
+                        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                            <circle cx="9" cy="9" r="5"/>
+                            <line x1="13" y1="13" x2="17" y2="17"/>
+                        </svg>
+                    </span>
+                    <div class="control-desc">
+                        <strong>Search</strong>
+                        <p>Type in the search field to filter the track list by name. The search also matches waypoint names within each track. Click the <strong>&times;</strong> button to clear the search.</p>
+                    </div>
+                </div>
+
+                <h3>Sorting</h3>
+                <div class="control-item">
+                    <span class="icon-toolbar">
+                        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+                            <line x1="5" y1="6" x2="15" y2="6"/>
+                            <line x1="5" y1="10" x2="12" y2="10"/>
+                            <line x1="5" y1="14" x2="9" y2="14"/>
+                        </svg>
+                    </span>
+                    <div class="control-desc">
+                        <strong>Sort By</strong>
+                        <p>Use the sort picker to order tracks by Name, Date, Distance, Time, Elevation Gain, or Max Elevation.</p>
+                    </div>
+                </div>
+
+                <div class="control-item">
+                    <span class="icon-toolbar">
+                        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                            <line x1="7" y1="5" x2="7" y2="15"/>
+                            <polyline points="5,8 7,5 9,8"/>
+                            <line x1="13" y1="5" x2="13" y2="15"/>
+                            <polyline points="11,12 13,15 15,12"/>
+                        </svg>
+                    </span>
+                    <div class="control-desc">
+                        <strong>Reverse Order</strong>
+                        <p>Click the up/down arrow button to reverse the current sort order.</p>
+                    </div>
+                </div>
+
+                <h3>Filtering</h3>
+                <div class="control-item">
+                    <span class="icon-toolbar">
+                        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="3,4 10,12 10,17 17,4"/>
+                        </svg>
+                    </span>
+                    <div class="control-desc">
+                        <strong>Filter</strong>
+                        <p>Click the filter button to open a popover where you can narrow the track list by a range of values. Filter categories include:</p>
+                        <ul style="margin-top:6px; padding-left:18px; color:var(--text-muted); font-size:0.95rem;">
+                            <li><strong>Name</strong> — alphabetical range (From / To).</li>
+                            <li><strong>Date</strong> — date range in yyyy-mm-dd format.</li>
+                            <li><strong>Distance</strong> — minimum and maximum distance in miles.</li>
+                            <li><strong>Time</strong> — minimum and maximum time in hours.</li>
+                            <li><strong>Elevation Gain</strong> — minimum and maximum gain in feet.</li>
+                            <li><strong>Waypoint</strong> — filter to waypoints whose names fall within the given range.</li>
+                            <li><strong>Appearance</strong> — show only tracks drawn as Solid or Dashed lines on the map.</li>
+                        </ul>
+                        <p style="margin-top:6px;">When a filter is active the filter icon appears filled. Click <strong>Clear Filter</strong> inside the popover to remove it.</p>
+                    </div>
+                </div>
+
+                <h3>Context Menu</h3>
+                <p>Right-click a track to access additional actions:</p>
+                <ul class="feature-list">
+                    <li><strong>Comparison Report</strong> — compare two or more selected tracks. See <a href="#tool-comparison-report">Comparison Report</a> in Tools.</li>
+                    <li><strong>Join Tracks</strong> — merge two or more selected tracks into one track. See <a href="#tool-join-tracks">Join Tracks</a> in Tools.</li>
+                    <li><strong>Rename</strong> — change the track name.</li>
+                    <li><strong>Edit Date</strong> — change the recorded date.</li>
+                    <li><strong>Track Color</strong> — choose a custom color for the track line on the map.</li>
+                    <li><strong>Track Appearance</strong> — choose whether the selected track is drawn with a solid or dashed line style on the map.</li>
+                    <li><strong>Elevation Plot Smoothing</strong> — override the default elevation smoothing method and window for this track. See <a href="#tool-smoothing-override">Elevation Plot Smoothing</a> in Tools.</li>
+                    <li><strong>Reduce Track Points</strong> — simplify the selected track using time, distance, point-count, or automatic-deviation criteria. See <a href="#tool-reduce-points">Reduce Track Points</a> in Tools.</li>
+                    <li><strong>Replace Elevation Data with DEM</strong> — replace recorded elevation values with terrain elevations. See <a href="#tool-replace-dem">Replace Elevation Data with DEM</a> in Tools.</li>
+                    <li><strong>Icon / Waypoint Color</strong> — change the icon style or marker color for waypoint tracks.</li>
+                    <li><strong>Invert Track</strong> — reverse the order of the selected track's GPS points. See <a href="#tool-invert-track">Invert Track</a> in Tools.</li>
+                    <li><strong>Duplicate</strong> — create a copy of the track.</li>
+                    <li><strong>Delete</strong> — remove the track from the database.</li>
+                </ul>
+
+            </section>
+
+            <section class="section" id="tools">
+                <h2>Tools</h2>
+                <p>The <strong>Tools</strong> menu contains commands for comparing, combining, reversing, simplifying, and correcting tracks. Select the required track or tracks in the sidebar before choosing a command. The same commands are also available from the sidebar context menu.</p>
+
+                <h3 id="tool-comparison-report">Comparison Report</h3>
+                <p>Comparison Report presents the calculated statistics for two or more tracks side by side. Hold <kbd>&#x2318;</kbd> (<strong>Command</strong>) while clicking tracks in the sidebar to select them, then choose <strong>Tools &gt; Comparison Report</strong>. The report follows the current sidebar order and visually identifies the highest and lowest values where appropriate.</p>
+                <p>Use this tool to compare values such as distance, elapsed and moving time, elevation gain and loss, and high and low points. A dash appears when a selected track does not contain the data needed for a statistic. The report can also be printed or saved as a PDF; see <a href="#printing-reports">Printing Track Reports</a>.</p>
+
+                <h3 id="tool-join-tracks">Join Tracks</h3>
+                <p>Join Tracks combines two or more sidebar tracks into a new continuous track. Select the tracks with <kbd>&#x2318;</kbd>-click, then choose <strong>Tools &gt; Join Tracks…</strong>. Review and arrange the tracks in the order they should be joined, enter the new track's name, and complete the operation.</p>
+                <p>The order matters: the end of each track is connected to the beginning of the next one. Check the route on the map before joining, especially when the source tracks were recorded in different directions or have a large gap between them. The original tracks remain available; the joined result is created as a separate track.</p>
+
+                <h3 id="tool-invert-track">Invert Track</h3>
+                <p>Invert Track reverses the order of every GPS point in one selected track, making the original finish the new start and the original start the new finish. Select a single track and choose <strong>Tools &gt; Invert Track…</strong>.</p>
+                <p>Distance and elevation gain or loss can still be calculated in the reversed direction. However, the timestamps stored in the points are not rewritten, so they no longer progress in travel order. Statistics that depend on elapsed time, speed, or moving time may therefore be unavailable or inappropriate after inversion. You can reverse the change with <strong>Edit &gt; Undo</strong> (<kbd>&#x2318;</kbd><kbd>Z</kbd>).</p>
+
+                <h3 id="tool-smoothing-override">Elevation Plot Smoothing</h3>
+                <p>By default, every track uses the elevation smoothing method and smoothing window selected in <strong>Settings &gt; Track Processing</strong>. Use a track-specific override when one track needs different smoothing—for example, when its elevation samples are noisier than the rest of your library or when you want to preserve short peaks and valleys.</p>
+                <ol class="steps">
+                    <li>Select one track in the sidebar.</li>
+                    <li>Choose <strong>Tools &gt; Elevation Plot Smoothing…</strong>, or right-click the track and choose <strong>Elevation Plot Smoothing…</strong>.</li>
+                    <li>Select <strong>Use track-specific smoothing settings</strong>.</li>
+                    <li>Choose a smoothing method and adjust the <strong>Smoothing Window</strong> slider. The Elevation Plot and Track Statistics windows update live so you can compare the result.</li>
+                    <li>Click <strong>Save</strong> to keep the override for this track.</li>
+                </ol>
+                <p>The override changes only the elevation smoothing method and window. Other processing parameters, including the elevation threshold, moving-speed threshold, and summit-break radius, continue to use the defaults in Settings. The override is stored with the track and remains in effect after relaunching TrackAnalyzer, recalculating metrics, or restoring the database.</p>
+                <div class="callout"><strong>Returning to the defaults:</strong> Clear <strong>Use track-specific smoothing settings</strong> and click <strong>Save</strong>. Clicking <strong>Cancel</strong> or closing the window with its red close button discards the unsaved preview and restores the track's previous smoothing settings.</div>
+
+                <h3 id="tool-reduce-points" style="margin-top: 20px;">Reduce Track Points</h3>
+                <p>Reduce Track Points removes unnecessary GPS points from one selected track while always preserving its first and last points. Select a track, choose <strong>Tools &gt; Reduce Track Points…</strong>, choose a method, and enter a positive value. The <strong>After</strong> preview displays the expected point count, distance, and elevation gain before you apply the change.</p>
+                <ul class="feature-list">
+                    <li><strong>Time - minimum seconds</strong> — retains a point only after at least the entered number of seconds has elapsed since the last retained point. Points without usable timestamps may be omitted.</li>
+                    <li><strong>Distance - minimum feet</strong> — retains a point when it is at least the entered distance from the last retained point.</li>
+                    <li><strong>Maximum number of points</strong> — automatically chooses a distance interval that reduces the track to no more than the entered number of points.</li>
+                    <li><strong>Automatic - deviation feet</strong> — uses the Douglas-Peucker algorithm to retain the route's significant changes in direction within the entered horizontal tolerance.</li>
+                </ul>
+
+                <h4>How Automatic Deviation Works</h4>
+                <ol class="steps">
+                    <li>TrackAnalyzer initially draws a straight line segment between the first and last points of the track. The first and last points are always preserved.</li>
+                    <li>It measures the shortest horizontal distance from every intervening GPS point to that line segment.</li>
+                    <li>If the farthest point is more than the entered deviation from the segment, that point is preserved and the track is divided there.</li>
+                    <li>The same test is repeated independently on each resulting section. Subdivision continues until every omitted point is within the selected deviation of its simplified line segment.</li>
+                    <li>The preserved points, in their original order, become the simplified track.</li>
+                </ol>
+                <p>The deviation is a tolerance in feet, not a target point count. A smaller value preserves more detail and usually retains more points. A larger value removes more points and may omit small switchbacks, curves, or brief detours. A nearly straight track may require very few points, while a winding track may retain many points at the same setting.</p>
+                <div class="callout"><strong>Review before reducing:</strong> Automatic deviation considers latitude and longitude only; it does not use elevation, timestamps, speed, or point spacing. Because intermediate points and their data are removed, any reduction method can change calculated distance, elevation gain, and timing-related statistics. If the result is too aggressive, choose <strong>Edit &gt; Undo</strong> (<kbd>&#x2318;</kbd><kbd>Z</kbd>) and try a smaller deviation or interval.</div>
+
+                <h3 id="tool-replace-dem" style="margin-top: 20px;">Replace Elevation Data with DEM</h3>
+                <p>This command replaces elevations recorded in the GPX track with terrain elevations obtained from the DEM provider selected in Track Processing settings. Select one track and choose <strong>Tools &gt; Replace Elevation Data with DEM…</strong>. TrackAnalyzer downloads elevation values for the affected coordinates, updates the track, and recalculates its statistics.</p>
+                <p>If the active track has a highlighted point or selected segment, TrackAnalyzer lets you replace elevations for only that selection or for the entire track. With no point or segment selected, the entire track is updated. This operation requires access to the selected online DEM service and may take longer for tracks with many points.</p>
+                <div class="callout">DEM data represents modeled terrain elevation and may differ from barometric or GPS altitude, especially near cliffs, bridges, buildings, tunnels, or rapidly changing terrain. Review the updated elevation profile and use <strong>Edit &gt; Undo</strong> if the replacement is not suitable.</div>
+            </section>
+
+            <section class="section" id="statistics">
+                <h2>Statistics</h2>
+                <p>The statistics view summarizes the measured values that matter most when evaluating a hike or other activity.  When mountaineering mode is switched on these statistics are calculated for both ascent and descent.</p>
+                <div class="definition-grid">
+                    <div class="definition">
+                        <h3>Distance</h3>
+                        <p>Total length calculated from recorded GPS track points.</p>
+                    </div>
+                    <div class="definition">
+                        <h3>High Point</h3>
+                        <p>The highest recorded elevation on the selected track.</p>
+                    </div>
+                    <div class="definition">
+                        <h3>Low Point</h3>
+                        <p>The lowest recorded elevation on the selected track.</p>
+                    </div>
+                    <div class="definition">
+                        <h3>Net Elevation Gain</h3>
+                        <p>The difference between the ending elevation and starting elevation.</p>
+                    </div>
+                    <div class="definition">
+                        <h3>Gross Elevation Gain</h3>
+                        <p>Total positive climbing across the route, based on the track elevation data.</p>
+                    </div>
+                    <div class="definition">
+                        <h3>Gross Elevation Loss</h3>
+                        <p>Total descending across the route, useful for understanding return difficulty.</p>
+                    </div>
+                    <div class="definition">
+                        <h3>Moving Time</h3>
+                        <p>Time spent moving, available when the GPX file includes timestamped points.</p>
+                    </div>
+                    <div class="definition">
+                        <h3>Stopped Time</h3>
+                        <p>Time spent paused or below the movement threshold during the recorded activity.</p>
+                    </div>
+                    <div class="definition">
+                        <h3>Average Moving Speed</h3>
+                        <p>Average speed calculated using distance and moving time.</p>
+                    </div>
+                    <div class="definition">
+                        <h3>Average Overall Speed</h3>
+                        <p>Average speed calculated using distance and total elapsed time, including stops.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section" id="map-view">
+                <h2>Map View</h2>
+                <p>The map view shows the full route geometry and helps you inspect where climbs, turns, and track irregularities occur.</p>
+                <ul class="feature-list">
+                    <li>Pan and zoom to inspect trail segments in detail.</li>
+                    <li>Select a track from the map or sidebar to view statistics, elevation profile or edit track points.</li>
+                </ul>
+
+                <h3>Waypoint Visibility</h3>
+                <p>Choose <strong>View &gt; Hide Waypoints</strong> to remove waypoint markers from the main map when you want an unobstructed view of the tracks. While waypoints are hidden, the command changes to <strong>View &gt; Show Waypoints</strong>; choose it to display the waypoint markers again.</p>
+
+                <h3>Hike Cluster View</h3>
+                <p>Choose <strong>View &gt; Show Hike Clusters</strong> to replace the background track lines with numbered map markers. Each marker is placed at the start point of a hike. Nearby hikes are grouped automatically, and the number on the marker shows how many hikes are represented at that location.</p>
+                <p>Zoom in to split large groups into smaller groups or individual hikes. Zoom out to aggregate nearby hikes again. Click a grouped marker to zoom into that area; click an individual marker to select that hike.</p>
+
+                <h3>Toolbar Buttons</h3>
+                <p>These buttons appear in the window toolbar at the top of the map view:</p>
+
+                <div class="control-item">
+                    <span class="icon-toolbar">
+                        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+                            <line x1="3" y1="5" x2="17" y2="5"/>
+                            <circle cx="12" cy="5" r="2" fill="currentColor" stroke="none"/>
+                            <line x1="3" y1="10" x2="17" y2="10"/>
+                            <circle cx="7" cy="10" r="2" fill="currentColor" stroke="none"/>
+                            <line x1="3" y1="15" x2="17" y2="15"/>
+                            <circle cx="14" cy="15" r="2" fill="currentColor" stroke="none"/>
+                        </svg>
+                    </span>
+                    <div class="control-desc">
+                        <strong>Track Statistics</strong>
+                        <p>Opens the Statistics panel in a separate window showing distance, elevation gain/loss, moving time, speeds, and other metrics for the selected track.</p>
+                    </div>
+                </div>
+
+                <div class="control-item">
+                    <span class="icon-toolbar">
+                        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="3,16 7,12 11,14 17,5"/>
+                            <polyline points="14,5 17,5 17,8"/>
+                        </svg>
+                    </span>
+                    <div class="control-desc">
+                        <strong>Elevation Plot</strong>
+                        <p>Opens the elevation profile chart in a separate window. The profile plots elevation along the length of the track, highlighting climbs, descents, and high points.</p>
+                    </div>
+                </div>
+
+                <div class="control-item">
+                    <span class="icon-toolbar">
+                        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4">
+                            <rect x="3" y="3" width="14" height="14" rx="1.5"/>
+                            <line x1="3" y1="8" x2="17" y2="8"/>
+                            <line x1="3" y1="13" x2="17" y2="13"/>
+                            <line x1="8" y1="3" x2="8" y2="17"/>
+                            <line x1="13" y1="3" x2="13" y2="17"/>
+                        </svg>
+                    </span>
+                    <div class="control-desc">
+                        <strong>GPS Data Table</strong>
+                        <p>Opens a table view showing the raw GPS data points for the selected track, including latitude, longitude, elevation, and timestamp for each point.</p>
+                    </div>
+                </div>
+
+                <div class="control-item">
+                    <span class="icon-toolbar">
+                        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round">
+                            <polygon points="2,3 8,4 14,2 18,4 18,17 14,18 8,16 2,17"/>
+                            <line x1="8" y1="4" x2="8" y2="16"/>
+                            <line x1="14" y1="2" x2="14" y2="18"/>
+                        </svg>
+                    </span>
+                    <div class="control-desc">
+                        <strong>Map Style</strong>
+                        <p>A drop-down menu to switch between map styles. Choose the style that best suits the terrain you are reviewing.</p>
+                        <ul style="margin-top:6px; padding-left:18px; color:var(--text-muted); font-size:0.95rem;">
+                            <li><strong>Standard</strong> — The standard Apple Maps view.</li>
+                            <li><strong>Hybrid</strong> — Apple satellite imagery with road and label overlays.</li>
+                            <li><strong>Hybrid 3D</strong> — Satellite imagery with realistic 3D terrain elevation.</li>
+                            <li><strong>Topo</strong> — USGS topographic map tiles overlaid on the base map.</li>
+                            <li><strong>Contours</strong> — USGS contour lines overlaid on the base map.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="control-item">
+                    <span class="icon-toolbar">
+                        <svg viewBox="0 0 20 20" fill="currentColor" stroke="none">
+                            <path d="M3,16 Q6,8 10,12 Q14,6 17,16 Z"/>
+                            <path d="M8,16 Q11,10 14,14 Q16,9 19,16 Z" opacity="0.5"/>
+                        </svg>
+                    </span>
+                    <div class="control-desc">
+                        <strong>Mountaineering Mode</strong>
+                        <p>Toggles mountaineering mode on or off. When enabled, the statistics are expaneded to show summit identification, summit break time.  All metrics are calculated for ascent and descent legs of the hike. You can also manually select the summit point on the track.</p>
+                    </div>
+                </div>
+
+                <h3>Map Controls</h3>
+                <p>The following controls appear along the upper-right edge of the map:</p>
+
+                <div class="control-item">
+                    <span class="map-control-icon icon-compass">
+                        <svg viewBox="0 0 24 24" fill="none">
+                            <polygon points="12,4 9.5,13 12,11.5 14.5,13" fill="#d44" />
+                            <polygon points="12,20 9.5,13 12,11.5 14.5,13" fill="#888" />
+                        </svg>
+                    </span>
+                    <div class="control-desc">
+                        <strong>Compass</strong>
+                        <p>Shows the current map orientation. Drag to rotate the map. Click to reset so that north points up.</p>
+                    </div>
+                </div>
+
+                <div class="control-item">
+                    <span class="map-control-icon icon-zoom">
+                        <span>+</span>
+                        <span class="divider"></span>
+                        <span>&minus;</span>
+                    </span>
+                    <div class="control-desc">
+                        <strong>Zoom In / Zoom Out</strong>
+                        <p>Click <strong>+</strong> to zoom in closer to the map or <strong>&minus;</strong> to zoom out for a wider view. You can also pinch on a trackpad or use the scroll wheel to zoom.</p>
+                    </div>
+                </div>
+
+                <div class="control-item">
+                    <span class="map-control-icon icon-pitch">
+                        <span>&#x1F441;&#xFE0E;</span>
+                        <span class="track"><span class="thumb"></span></span>
+                        <span>&#x26F0;&#xFE0E;</span>
+                    </span>
+                    <div class="control-desc">
+                        <strong>Pitch Slider</strong>
+                        <p>Available only in <strong>Hybrid 3D</strong> map style. Drag the slider to tilt the camera angle between a flat overhead view and an angled perspective that reveals terrain relief.</p>
+                    </div>
+                </div>
+
+                <h3>Editing Track Points</h3>
+                <p>You can move individual track points directly on the map to correct GPS errors or adjust the route:</p>
+                <ol class="steps">
+                    <li>Select a track so its route is displayed on the map.</li>
+                    <li>Click on the track line to highlight a point. The highlighted point also appears on the elevation profile. To see all GPS points on the map and elevation plot, choose <strong>Edit &gt; Show All Points</strong> from the menu bar.</li>
+                    <li>Click and drag the highlighted point to move it to a new location. The track line, statistics, and elevation profile update automatically.</li>
+                    <li>To delete the selected point, choose <strong>Edit &gt; Delete Point</strong> from the menu bar.</li>
+                    <li>To undo a change, choose <strong>Edit &gt; Undo</strong> from the menu bar (or press <strong>&#x2318;Z</strong>).</li>
+                </ol>
+
+                <h3>Selecting a Segment</h3>
+                <p>You can select a contiguous segment of track points directly on the map to review or delete a portion of the route:</p>
+                <ol class="steps">
+                    <li>Click on the track line to select a starting point.</li>
+                    <li>Hold <kbd>&#x21E7;</kbd> (<strong>Shift</strong>) and click on another point along the track. All points between the two clicks are selected and highlighted on the map.</li>
+                    <li>Alternatively, after selecting the starting point, hold <kbd>&#x21E7;</kbd> (<strong>Shift</strong>) and press an arrow key to create and adjust the segment one track point at a time. <strong>Right</strong> or <strong>Down</strong> moves the adjustable endpoint forward along the track; <strong>Left</strong> or <strong>Up</strong> moves it backward. Reverse direction to reduce the highlighted segment or continue past the starting point to extend it in the opposite direction.</li>
+                    <li>With a segment selected you can:
+                        <ul style="margin-top:6px; padding-left:18px;">
+                            <li>View <strong>Statistics</strong> for just the selected segment.</li>
+                            <li>View the <strong>Elevation Plot</strong> scoped to the selected segment.</li>
+                            <li>Inspect the selected points in the <strong>GPS Data Table</strong>.</li>
+                        </ul>
+                    </li>
+                    <li>To delete the segment, choose <strong>Edit &gt; Delete Segment</strong> from the menu bar. The selected points are removed and the track is updated.</li>
+                    <li>To undo a deletion, choose <strong>Edit &gt; Undo</strong> (<kbd>&#x2318;</kbd><kbd>Z</kbd>).</li>
+                </ol>
+            </section>
+
+            <section class="section" id="elevation-profile">
+                <h2>Elevation Profile</h2>
+                <p>The elevation profile plots elevation across the length of the track.  Since elevation data in GPS data points is much more noisy than Lat/lon this data is smoothed using various algorithms.  Each of the different tracking apps uses a different smoothing technique.  For more details on these techniques see the Smoothing Methods section below.</p>
+
+                <p>The elevation plot has two modes, selectable with the <strong>Segment / Point</strong> toggle at the top of the window. Selections made in the elevation plot are reflected on the main map and in the GPS Data Table, and vice versa.</p>
+
+                <h3>Speed Overlay</h3>
+                <p>Select the <strong>Speed</strong> radio button at the top of the elevation plot to overlay speed on the profile. The speed line is shown in pink, and its values are labeled on the right side of the chart in mph. The left axis continues to show elevation in feet.</p>
+                <p>The overlay is calculated from the distance and timestamp difference between neighboring track points, then smoothed with the speed smoothing window in <strong>Settings &gt; Track Processing</strong>. Tracks without timestamps cannot display the speed overlay.</p>
+
+                <h3>Steepness Overlay</h3>
+                <p>Select the <strong>Steepness</strong> radio button at the top of the elevation plot to overlay grade along the profile. The steepness line is shown in pink, and its values are labeled on the right side of the chart in feet per mile. Positive values indicate uphill travel, and negative values indicate downhill travel.</p>
+                <p>The overlay is calculated as elevation change divided by distance between neighboring track points, then smoothed with the steepness smoothing window in <strong>Settings &gt; Track Processing</strong>. Because the Speed and Steepness overlays share the same chart space, only one overlay can be active at a time.</p>
+
+                <h3>Zoom Controls</h3>
+                <p>The zoom controls appear at the top-right of the elevation plot window and let you zoom in to inspect a portion of the profile in detail:</p>
+
+                <div class="control-item">
+                    <span class="icon-toolbar">
+                        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+                            <circle cx="9" cy="9" r="5"/>
+                            <line x1="13" y1="13" x2="17" y2="17"/>
+                            <line x1="6.5" y1="9" x2="11.5" y2="9"/>
+                        </svg>
+                    </span>
+                    <div class="control-desc">
+                        <strong>Zoom Out</strong>
+                        <p>Zooms out to show more of the elevation profile. Disabled when the profile is at its default (full) view.</p>
+                    </div>
+                </div>
+
+                <div class="control-item">
+                    <span class="icon-toolbar">
+                        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+                            <circle cx="9" cy="9" r="5"/>
+                            <line x1="13" y1="13" x2="17" y2="17"/>
+                            <line x1="6.5" y1="9" x2="11.5" y2="9"/>
+                            <line x1="9" y1="6.5" x2="9" y2="11.5"/>
+                        </svg>
+                    </span>
+                    <div class="control-desc">
+                        <strong>Zoom In</strong>
+                        <p>Zooms in to show a smaller portion of the profile in greater detail. When zoomed in, scroll horizontally to pan along the track.</p>
+                    </div>
+                </div>
+
+                <div class="control-item">
+                    <span class="icon-toolbar" style="width:auto; padding:0 8px; font-size:0.8rem; font-weight:600;">
+                        Reset
+                    </span>
+                    <div class="control-desc">
+                        <strong>Reset</strong>
+                        <p>Appears when the profile is zoomed in. Click to return to the default full-track view.</p>
+                    </div>
+                </div>
+
+                <p>You can also pinch on a trackpad to zoom in and out of the elevation profile.</p>
+
+                <h3>Point Mode</h3>
+                <p>Point mode lets you inspect and edit individual track points:</p>
+                <ol class="steps">
+                    <li>Choose <strong>Edit &gt; Show All Points</strong> from the menu bar to display all GPS points on the elevation plot.</li>
+                    <li>Click anywhere on the elevation profile to select the nearest point. The selected point is shown as a highlighted marker on the profile.</li>
+                    <li>The same point is highlighted on the main map and the GPS Data Table scrolls to and selects that row.</li>
+                    <li>Drag a highlighted point vertically to change its elevation. To undo a change, choose <strong>Edit &gt; Undo</strong> (<kbd>&#x2318;</kbd><kbd>Z</kbd>).</li>
+                    <li>Click <strong>Clear</strong> to deselect the point.</li>
+                </ol>
+
+                <h3>Segment Mode</h3>
+                <p>Segment mode lets you select a range of the track between two markers:</p>
+                <ol class="steps">
+                    <li>Click on the profile to place <strong>Marker A</strong> (shown in orange).</li>
+                    <li>Click again at a different location to place <strong>Marker B</strong> (shown in purple).</li>
+                    <li>The profile displays the distance and elevation difference between the two markers. The corresponding range of rows is selected in the GPS Data Table, and the segment is highlighted on the main map.</li>
+                    <li>Drag either marker along the profile to adjust the segment boundaries. To undo a change, choose <strong>Edit &gt; Undo</strong> (<kbd>&#x2318;</kbd><kbd>Z</kbd>).</li>
+                    <li>Click <strong>Clear Markers</strong> to remove both markers.</li>
+                </ol>
+
+                <h3>Editing and Deleting</h3>
+                <p>You can delete a selected point or segment from the <strong>Edit</strong> menu:</p>
+                <ul class="feature-list">
+                    <li><strong>Delete Point</strong> — removes the currently highlighted point from the track.</li>
+                    <li><strong>Delete Segment</strong> — removes all points between Marker A and Marker B.</li>
+                </ul>
+                <p>Any change can be undone with <strong>Edit &gt; Undo</strong> (<strong>&#x2318;Z</strong>).</p>
+
+                <h3>Selecting the Summit Point</h3>
+                <p>When <strong>Mountaineering Mode</strong> is enabled, TrackAnalyzer automatically identifies the summit as the highest point on the track. If the automatic selection is incorrect — for example when the true summit is a slightly lower point on a ridgeline — you can manually choose the summit:</p>
+                <ol class="steps">
+                    <li>Select a point on either the <strong>Elevation Profile</strong> (click in Point mode) or the <strong>Main Map</strong> (click on the track line). The point will be highlighted in both views.</li>
+                    <li>Choose <strong>Edit &gt; Make the selected point the Summit</strong> from the menu bar.</li>
+                    <li>The summit marker moves to the selected point and all mountaineering statistics (ascent, descent, summit break time) are recalculated.</li>
+                </ol>
+
+                <h3>Track Processing Settings</h3>
+                <p>These settings are found under <strong>Settings &gt; Track Processing</strong> and control how elevation data is smoothed and analyzed. Changes take effect immediately on the current track.</p>
+                
+                <h4>Smoothing Methods</h4>
+                <ul class="feature-list">
+                    <li><strong>Moving Average</strong> — a simple moving average that replaces each point's elevation with the average of its neighbors. Good for general-purpose noise reduction.</li>
+                    <li><strong>Savitzky-Golay</strong> — fits a polynomial to each window of points. Preserves peaks and valleys better than a simple average, making it a good choice for tracks with sharp elevation changes.</li>
+                    <li><strong>Gaussian</strong> — applies Gaussian-weighted smoothing where nearby points have more influence than distant ones, producing a natural-looking profile.</li>
+                    <li><strong>DEM Correction</strong> — replaces GPS elevation data with terrain elevations from a Digital Elevation Model fetched from an online service. This can dramatically improve accuracy on tracks where GPS altitude is unreliable. When selected, the smoothing window slider is disabled since the DEM data is used directly.</li>
+                </ul>
+                
+                <h4>Parameters</h4>
+                <ul class="feature-list">
+                    <li><strong>Smoothing Window</strong> — the number of neighboring points used for smoothing (1–51). A larger window produces a smoother profile but may obscure short, steep features. Does not apply when DEM Correction is selected.</li>
+                    <li><strong>Elevation Threshold</strong> — elevation changes smaller than this value (in feet) are ignored when calculating gain and loss. Helps filter out GPS noise that would otherwise inflate totals. Range: 0–100 ft.</li>
+                    <li><strong>Moving Speed Threshold</strong> — speeds below this value (in mph) are treated as stopped time rather than moving time. Range: 0.1–3.0 mph.</li>
+                    <li><strong>Speed Smoothing Window</strong> — the number of neighboring speed samples used to smooth the Speed overlay on the Elevation Profile. The default is 5 points. A larger window reduces short spikes but can hide quick pace changes.</li>
+                    <li><strong>Steepness Smoothing Window</strong> — the number of neighboring steepness samples used to smooth the Steepness overlay on the Elevation Profile. The default is 5 points. A larger window reduces short grade spikes but can hide brief steep sections.</li>
+                    <li><strong>Summit Break Radius</strong> — available only in Mountaineering Mode. Defines the radius (in feet) around the summit point used to calculate time spent at the summit. Range: 0–300 ft.</li>
+                </ul>
+                <h4>Track-Specific Elevation Smoothing</h4>
+                <p>The smoothing method and smoothing window above are the defaults for tracks that do not have an override. To use different values for one track, select it and choose <strong>Tools &gt; Elevation Plot Smoothing…</strong>. See <a href="#tool-smoothing-override">Elevation Plot Smoothing</a> for instructions.</p>
+                    <p>If you wish to try to match the elevation gains/losses calculated by Basecamp, we have found that using the Moving Average technique with a smoothing window of 5 and setting the Elevation Threshold to zero works well.  You may want to experiment with other smoothing techniques and parameters to get the elevation gain you think is correct.
+                    </p>
+                
+            </section>
+
+            <section class="section" id="data-table">
+                <h2>Data Table</h2>
+                <p>The GPS Data Table displays the raw track point data for the selected track in a scrollable, multi-column table. Open it by clicking the <strong>GPS Data Table</strong> button in the toolbar or by choosing <strong>Window &gt; GPS Data</strong> from the menu bar.</p>
+
+                <h3>Columns</h3>
+                <p>Each row in the table represents a single GPS track point. The columns are:</p>
+                <div class="definition-grid">
+                    <div class="definition">
+                        <h3>#</h3>
+                        <p>The sequential point number (1-based), indicating the point's position along the track from start to finish.</p>
+                    </div>
+                    <div class="definition">
+                        <h3>Date</h3>
+                        <p>The date on which the point was recorded, shown in M/d/yy format. Displays "—" if the GPX file has no timestamps.</p>
+                    </div>
+                    <div class="definition">
+                        <h3>Time</h3>
+                        <p>The time of day the point was recorded, shown in HH:mm:ss format. Displays "—" if no timestamps are available.</p>
+                    </div>
+                    <div class="definition">
+                        <h3>Leg Dist</h3>
+                        <p>The distance from this point to the next point. Shown in feet when less than one mile, otherwise in miles.</p>
+                    </div>
+                    <div class="definition">
+                        <h3>Leg Time</h3>
+                        <p>The elapsed time from this point to the next point. Displays "—" for the last point or when timestamps are unavailable.</p>
+                    </div>
+                    <div class="definition">
+                        <h3>Speed</h3>
+                        <p>The calculated speed between this point and the next, shown in mph.</p>
+                    </div>
+                    <div class="definition">
+                        <h3>Elevation</h3>
+                        <p>The elevation at this point, shown in feet. This value reflects any smoothing or DEM correction applied in the Track Processing settings.</p>
+                    </div>
+                    <div class="definition">
+                        <h3>Course</h3>
+                        <p>The compass bearing from this point to the next, shown as a cardinal direction and degrees (e.g., "NNE 22°").</p>
+                    </div>
+                </div>
+                <p style="margin-top:14px;">The final column, <strong>Coordinates</strong>, shows the latitude and longitude of each point in decimal degrees with N/S and E/W designators.</p>
+
+                <h3>Selecting a Point</h3>
+                <p>Click any row in the table to select that point. The selection is synchronized across all views:</p>
+                <ul class="feature-list">
+                    <li>The corresponding point is highlighted on the <strong>main map</strong> with a marker.</li>
+                    <li>The same point is highlighted on the <strong>elevation profile</strong>.</li>
+                    <li>Conversely, clicking a point on the map or the elevation profile causes the data table to scroll to and highlight the matching row.</li>
+                </ul>
+
+                <h3>Selecting a Segment</h3>
+                <p>You can select a contiguous range of points to define a segment:</p>
+                <ol class="steps">
+                    <li>Click a row to select the starting point of the segment.</li>
+                    <li>Hold <kbd>&#x21E7;</kbd> (<strong>Shift</strong>) and click another row. All rows between the two clicks are selected, defining a segment.</li>
+                    <li>The selected segment is highlighted on the map and the elevation profile. Statistics and the elevation plot update to reflect only the selected segment.</li>
+                </ol>
+
+                <h3>Deleting Points and Segments</h3>
+                <p>You can delete selected data directly from the table using the right-click context menu:</p>
+                <ul class="feature-list">
+                    <li><strong>Single point</strong> — right-click the selected row and choose <strong>Delete Point</strong> to remove it from the track.</li>
+                    <li><strong>Segment</strong> — select a segment (as described above), then right-click the selection and choose <strong>Delete Segment</strong> to remove all points in the range.</li>
+                </ul>
+                <p>You can also delete from the menu bar using <strong>Edit &gt; Delete Point</strong> or <strong>Edit &gt; Delete Segment</strong>. Any deletion can be undone with <strong>Edit &gt; Undo</strong> (<kbd>&#x2318;</kbd><kbd>Z</kbd>).</p>
+            </section>
+
+            <section class="section" id="faq">
+                <h2>FAQ</h2>
+                <ol class="faq-list">
+                    <li><strong>Why is elevation gain different from another app?</strong><br>Different apps smooth GPS and elevation samples differently. Device barometer data, DEM correction, and filtering settings can all change the final total.</li>
+                    <li><strong>Can I use tracks without timestamps?</strong><br>Yes. Distance, shape, and elevation can still be analyzed, but pace and elapsed-time statistics require timestamps.</li>
+                    <li><strong>Why does my imported track look noisy?</strong><br>Dense GPS recordings, poor satellite reception, and pauses near cliffs or tree cover can create wandering points. Use processing tools to clean or join tracks when needed.</li>
+                    <li><strong>Why am I having trouble selecting GPS points on the map?</strong><br>If you are using <strong>Hybrid 3D</strong>, the angled view and 3D terrain can make individual GPS points more difficult to select. Open the <strong>Map Style</strong> menu in the toolbar and choose <strong>Hybrid</strong> for a flat, overhead satellite view, then try selecting the point again.</li>
+                </ol>
+            </section>
+
+            <footer>
+                <p>TrackAnalyzer Help is available offline from this page. Use the sidebar to jump between topics.</p>
+            </footer>
+        </main>
+    </div>
+</body>
+</html>
