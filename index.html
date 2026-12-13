@@ -1064,7 +1064,11 @@
 
                 <h3>Steepness Overlay</h3>
                 <p>Select the <strong>Steepness</strong> radio button at the top of the elevation plot to overlay grade along the profile. The steepness line is shown in pink, and its values are labeled on the right side of the chart in feet per mile. Positive values indicate uphill travel, and negative values indicate downhill travel.</p>
-                <p>The overlay is calculated as elevation change divided by distance between neighboring track points, then smoothed with the steepness smoothing window in <strong>Settings &gt; Track Processing</strong>. Because the Speed and Steepness overlays share the same chart space, only one overlay can be active at a time.</p>
+                <p>The overlay is calculated as elevation change divided by distance between neighboring track points, then smoothed with the steepness smoothing window in <strong>Settings &gt; Track Processing</strong>.</p>
+
+                <h3>Slope Overlay</h3>
+                <p>Select the <strong>Slope</strong> radio button at the top of the elevation plot to show the trail's slope angle. The slope line is shown in pink, and its values are labeled in degrees on the right side of the chart. Positive angles indicate uphill travel, and negative angles indicate downhill travel.</p>
+                <p>The angle is calculated from the elevation change and horizontal distance between neighboring track points, then smoothed with the steepness smoothing window in <strong>Settings &gt; Track Processing</strong>. Hover over the line to display the slope angle at a specific point. Speed, Steepness, and Slope share the same chart space, so only one overlay can be active at a time.</p>
 
                 <h3>Zoom Controls</h3>
                 <p>The zoom controls appear at the top-right of the elevation plot window and let you zoom in to inspect a portion of the profile in detail:</p>
@@ -1163,7 +1167,7 @@
                     <li><strong>Elevation Threshold</strong> — elevation changes smaller than this value (in feet) are ignored when calculating gain and loss. Helps filter out GPS noise that would otherwise inflate totals. Range: 0–100 ft.</li>
                     <li><strong>Moving Speed Threshold</strong> — speeds below this value (in mph) are treated as stopped time rather than moving time. Range: 0.1–3.0 mph.</li>
                     <li><strong>Speed Smoothing Window</strong> — the number of neighboring speed samples used to smooth the Speed overlay on the Elevation Profile. The default is 5 points. A larger window reduces short spikes but can hide quick pace changes.</li>
-                    <li><strong>Steepness Smoothing Window</strong> — the number of neighboring steepness samples used to smooth the Steepness overlay on the Elevation Profile. The default is 5 points. A larger window reduces short grade spikes but can hide brief steep sections.</li>
+                    <li><strong>Steepness Smoothing Window</strong> — the number of neighboring samples used to smooth the Steepness and Slope overlays on the Elevation Profile. The default is 5 points. A larger window reduces short grade or angle spikes but can hide brief steep sections.</li>
                     <li><strong>Summit Break Radius</strong> — available only in Mountaineering Mode. Defines the radius (in feet) around the summit point used to calculate time spent at the summit. Range: 0–300 ft.</li>
                 </ul>
                 <h4>Track-Specific Elevation Smoothing</h4>
