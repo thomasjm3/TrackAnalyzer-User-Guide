@@ -461,6 +461,7 @@
                     <li><a href="#printing-reports">Printing Track Reports</a></li>
                     <li><a href="#creating-waypoints-routes">Creating Waypoints and Routes</a></li>
                     <li><a href="#restore-database">Restore Database</a></li>
+                    <li><a href="#locations">Geographic Locations</a></li>
                     <li><a href="#sidebar">Track Sidebar</a></li>
                     <li>
                         <a href="#tools">Tools</a>
@@ -687,12 +688,38 @@
                 <div class="callout">Metrics are recalculated using the smoothing method and parameters currently active in <strong>Settings &gt; Track Processing</strong>. If you later change those settings, metrics will be updated automatically for affected tracks as usual.</div>
             </section>
 
+            <section class="section" id="locations">
+                <h2>Geographic Locations</h2>
+                <p>TrackAnalyzer identifies the location of imported tracks and waypoints using geographic boundary data included with the app. Location lookup works completely offline and does not send coordinates to Apple or any other online service.</p>
+
+                <h3>Automatic Location</h3>
+                <ul class="feature-list">
+                    <li>A track's location is determined from its first valid track point, representing the trailhead or starting location.</li>
+                    <li>A waypoint's location is determined from the waypoint's own coordinates.</li>
+                    <li>Locations in the United States are identified by state. Locations elsewhere are identified by country.</li>
+                    <li>If coordinates are missing, invalid, or cannot be matched reliably, the item is shown as <strong>Unknown Location</strong>.</li>
+                </ul>
+                <div class="callout"><strong>Starting point determines a track's location.</strong> For example, a track that starts in Nevada and crosses into Arizona is classified as Nevada. Inverting or trimming a track can change its starting point, so TrackAnalyzer updates the automatic location after those operations.</div>
+
+                <h3>Edit a Location Manually</h3>
+                <p>You can override the automatically detected location for an individual track or waypoint:</p>
+                <ol class="steps">
+                    <li>Select the track or waypoint in the sidebar.</li>
+                    <li>Right-click the highlighted item and choose <strong>Edit Location…</strong>.</li>
+                    <li>Choose a United States state or a foreign country, then confirm the change.</li>
+                </ol>
+                <p>A manually selected location takes precedence over the automatic location and is used by the Location filter. To remove the override, open <strong>Edit Location…</strong> again and choose <strong>Automatic</strong>. TrackAnalyzer then displays the latest location calculated from the item's coordinates.</p>
+
+                <h3>Existing Databases</h3>
+                <p>When an older database is opened, TrackAnalyzer classifies its existing tracks and waypoints in the background. The <strong>Classifying Locations…</strong> progress indicator shows the status. You can continue using the database while this runs, and interrupted classification resumes without reprocessing completed items.</p>
+            </section>
+
             <section class="section" id="sidebar">
                 <h2>Track Sidebar</h2>
                 <p>The sidebar on the left side of the window lists every track in the current database. Select a track to view its route on the map, statistics, and elevation profile. The header displays the database folder name and total track count.</p>
 
                 <h3>Track List</h3>
-                <p>Each row in the sidebar shows the track name, date, and a brief metric summary (distance, elevation gain, and time) or a waypoint summary. Click a track to select it. You can also select multiple tracks for comparison reports or joining.</p>
+                <p>Each row in the sidebar shows the track name, date, location, and a brief metric summary (distance, elevation gain, and time) or a waypoint summary. Click a track to select it. You can also select multiple tracks for comparison reports or joining.</p>
 
                 <h3>Searching</h3>
                 <div class="control-item">
@@ -756,8 +783,9 @@
                             <li><strong>Elevation Gain</strong> — minimum and maximum gain in feet.</li>
                             <li><strong>Waypoint</strong> — filter to waypoints whose names fall within the given range.</li>
                             <li><strong>Appearance</strong> — show only tracks drawn as Solid or Dashed lines on the map.</li>
+                            <li><strong>Location</strong> — show all United States locations, an individual state, a foreign country, or unknown locations. Choices are populated from the tracks and waypoints in the open database.</li>
                         </ul>
-                        <p style="margin-top:6px;">When a filter is active the filter icon appears filled. Click <strong>Clear Filter</strong> inside the popover to remove it.</p>
+                        <p style="margin-top:6px;">When a filter is active the filter icon appears filled. Location works together with the search field and all other criteria. Click <strong>Clear Filter</strong> inside the popover to reset all criteria, including Location.</p>
                     </div>
                 </div>
 
@@ -768,6 +796,7 @@
                     <li><strong>Join Tracks</strong> — merge two or more selected tracks into one track. See <a href="#tool-join-tracks">Join Tracks</a> in Tools.</li>
                     <li><strong>Rename</strong> — change the track name.</li>
                     <li><strong>Edit Date</strong> — change the recorded date.</li>
+                    <li><strong>Edit Location…</strong> — choose a state or country that overrides the automatically detected location, or choose Automatic to remove an existing override.</li>
                     <li><strong>Track Color</strong> — choose a custom color for the track line on the map.</li>
                     <li><strong>Track Appearance</strong> — choose whether the selected track is drawn with a solid or dashed line style on the map.</li>
                     <li><strong>Elevation Plot Smoothing</strong> — override the default elevation smoothing method and window for this track. See <a href="#tool-smoothing-override">Elevation Plot Smoothing</a> in Tools.</li>
