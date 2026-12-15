@@ -462,10 +462,12 @@
                     <li><a href="#creating-waypoints-routes">Creating Waypoints and Routes</a></li>
                     <li><a href="#restore-database">Restore Database</a></li>
                     <li><a href="#locations">Geographic Locations</a></li>
+                    <li><a href="#activities">Track Activities</a></li>
                     <li><a href="#sidebar">Track Sidebar</a></li>
                     <li>
                         <a href="#tools">Tools</a>
                         <ul class="nav-sublist">
+                            <li><a href="#tool-detect-activity">Detect Activity</a></li>
                             <li><a href="#tool-comparison-report">Comparison Report</a></li>
                             <li><a href="#tool-join-tracks">Join Tracks</a></li>
                             <li><a href="#tool-invert-track">Invert Track</a></li>
@@ -714,6 +716,28 @@
                 <p>When an older database is opened, TrackAnalyzer classifies its existing tracks and waypoints in the background. The <strong>Classifying Locations…</strong> progress indicator shows the status. You can continue using the database while this runs, and interrupted classification resumes without reprocessing completed items.</p>
             </section>
 
+            <section class="section" id="activities">
+                <h2>Track Activities</h2>
+                <p>TrackAnalyzer assigns an activity from keywords in each track's name. Automatic detection does not analyze speed, elevation, distance, timestamps, or other recorded track data.</p>
+
+                <h3>Automatic Detection</h3>
+                <p>Track names are matched without regard to capitalization. TrackAnalyzer recognizes these keywords:</p>
+                <ul class="feature-list">
+                    <li><strong>Hiking</strong> — <code>hike</code>.</li>
+                    <li><strong>Running</strong> — <code>trail run</code>, <code>run</code>, or <code>jog</code>.</li>
+                    <li><strong>Walking</strong> — <code>walk</code>.</li>
+                    <li><strong>Cycling</strong> — <code>bike ride</code>, <code>bicycle ride</code>, or <code>bike</code>.</li>
+                    <li><strong>Kayaking</strong> — <code>kayak</code> or <code>paddle</code>.</li>
+                    <li><strong>Snowshoeing</strong> — <code>snowshoe</code>.</li>
+                    <li><strong>Snow Ascent</strong> — <code>snow ascent</code>.</li>
+                </ul>
+                <p>If no recognized keyword appears in the name, TrackAnalyzer assigns <strong>Hiking</strong>. Imported activity metadata may be retained when a track supplies it.</p>
+
+                <h3>Changing an Activity</h3>
+                <p>Right-click a single track and choose <strong>Edit Activity…</strong>. Select an activity to create a manual override, or choose <strong>Automatic (from track name)</strong> to remove the override and use name-based detection. A manual selection remains in effect when automatic detection is run again.</p>
+                <div class="callout"><strong>Tip:</strong> To change an automatically detected activity, rename the track to include the appropriate keyword and choose <strong>Tools &gt; Detect Activity</strong>, or set a manual override with <strong>Edit Activity…</strong>.</div>
+            </section>
+
             <section class="section" id="sidebar">
                 <h2>Track Sidebar</h2>
                 <p>The sidebar on the left side of the window lists every track in the current database. Select a track to view its route on the map, statistics, and elevation profile. The header displays the database folder name and total track count.</p>
@@ -797,6 +821,7 @@
                     <li><strong>Rename</strong> — change the track name.</li>
                     <li><strong>Edit Date</strong> — change the recorded date.</li>
                     <li><strong>Edit Location…</strong> — choose a state or country that overrides the automatically detected location, or choose Automatic to remove an existing override.</li>
+                    <li><strong>Edit Activity…</strong> — manually override the detected activity, or return to automatic name-based detection.</li>
                     <li><strong>Track Color</strong> — choose a custom color for the track line on the map.</li>
                     <li><strong>Track Appearance</strong> — choose whether the selected track is drawn with a solid or dashed line style on the map.</li>
                     <li><strong>Elevation Plot Smoothing</strong> — override the default elevation smoothing method and window for this track. See <a href="#tool-smoothing-override">Elevation Plot Smoothing</a> in Tools.</li>
@@ -812,7 +837,11 @@
 
             <section class="section" id="tools">
                 <h2>Tools</h2>
-                <p>The <strong>Tools</strong> menu contains commands for comparing, combining, reversing, simplifying, and correcting tracks. Select the required track or tracks in the sidebar before choosing a command. The same commands are also available from the sidebar context menu.</p>
+                <p>The <strong>Tools</strong> menu contains commands for classifying, comparing, combining, reversing, simplifying, and correcting tracks. Select the required track or tracks in the sidebar before choosing a command. Many track-editing commands are also available from the sidebar context menu.</p>
+
+                <h3 id="tool-detect-activity">Detect Activity</h3>
+                <p>Select one or more tracks in the sidebar, then choose <strong>Tools &gt; Detect Activity</strong>. TrackAnalyzer checks each selected track's name for an activity keyword and assigns <strong>Hiking</strong> when no keyword is found. Existing automatic results are replaced; manual activity overrides are preserved.</p>
+                <p>Choose <strong>Tools &gt; Classify Unclassified Tracks</strong> to apply the same name-based detection to every track that does not yet have an automatic classification or manual override. See <a href="#activities">Track Activities</a> for the recognized keywords and instructions for manual overrides.</p>
 
                 <h3 id="tool-comparison-report">Comparison Report</h3>
                 <p>Comparison Report presents the calculated statistics for two or more tracks side by side. Hold <kbd>&#x2318;</kbd> (<strong>Command</strong>) while clicking tracks in the sidebar to select them, then choose <strong>Tools &gt; Comparison Report</strong>. The report follows the current sidebar order and visually identifies the highest and lowest values where appropriate.</p>
