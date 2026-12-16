@@ -467,6 +467,7 @@
                     <li>
                         <a href="#tools">Tools</a>
                         <ul class="nav-sublist">
+                            <li><a href="#tool-advanced-filter">Advanced Filter</a></li>
                             <li><a href="#tool-detect-activity">Detect Activity</a></li>
                             <li><a href="#tool-comparison-report">Comparison Report</a></li>
                             <li><a href="#tool-join-tracks">Join Tracks</a></li>
@@ -805,11 +806,13 @@
                             <li><strong>Distance</strong> — minimum and maximum distance in miles.</li>
                             <li><strong>Time</strong> — minimum and maximum time in hours.</li>
                             <li><strong>Elevation Gain</strong> — minimum and maximum gain in feet.</li>
+                            <li><strong>Max Elevation</strong> — minimum and maximum highest elevation in feet.</li>
                             <li><strong>Waypoint</strong> — filter to waypoints whose names fall within the given range.</li>
                             <li><strong>Appearance</strong> — show only tracks drawn as Solid or Dashed lines on the map.</li>
                             <li><strong>Location</strong> — show all United States locations, an individual state, a foreign country, or unknown locations. Choices are populated from the tracks and waypoints in the open database.</li>
                         </ul>
                         <p style="margin-top:6px;">When a filter is active the filter icon appears filled. Location works together with the search field and all other criteria. Click <strong>Clear Filter</strong> inside the popover to reset all criteria, including Location.</p>
+                        <p>The sidebar filter, search field, and <a href="#tool-advanced-filter">Advanced Filter</a> work together. An item must satisfy the sidebar filter and the Advanced Filter, as well as match the search text, to remain visible.</p>
                     </div>
                 </div>
 
@@ -838,6 +841,31 @@
             <section class="section" id="tools">
                 <h2>Tools</h2>
                 <p>The <strong>Tools</strong> menu contains commands for classifying, comparing, combining, reversing, simplifying, and correcting tracks. Select the required track or tracks in the sidebar before choosing a command. Many track-editing commands are also available from the sidebar context menu.</p>
+
+                <h3 id="tool-advanced-filter">Advanced Filter</h3>
+                <p>Choose <strong>Tools &gt; Advanced Filter…</strong> to build a filter from multiple conditions. The Advanced Filter narrows the items shown in the track sidebar and works together with the sidebar search field and regular filter.</p>
+                <ol class="steps">
+                    <li>Choose whether to match <strong>all</strong> conditions or <strong>any</strong> condition.</li>
+                    <li>Click <strong>Add Condition</strong> for each criterion you need.</li>
+                    <li>For each condition, choose a filter item, an operator, and a value. Conditions can be removed with the minus button at the end of their row.</li>
+                    <li>Click <strong>Apply Filter</strong> to filter the sidebar. Conditions without a value are ignored.</li>
+                </ol>
+                <p>The available filter items are the same as the regular sidebar filter:</p>
+                <ul class="feature-list">
+                    <li><strong>Name</strong> — compare the item's name using equality, text matching, or an alphabetical range.</li>
+                    <li><strong>Date</strong> — compare the recorded date using yyyy-mm-dd values.</li>
+                    <li><strong>Distance</strong> — compare distance in miles.</li>
+                    <li><strong>Time</strong> — compare elapsed time in hours.</li>
+                    <li><strong>Elevation Gain</strong> — compare elevation gain in feet.</li>
+                    <li><strong>Max Elevation</strong> — compare the track's stored maximum elevation in feet.</li>
+                    <li><strong>Waypoint</strong> — compare standalone waypoint names.</li>
+                    <li><strong>Location</strong> — match a state, country, or unknown location populated from the open database.</li>
+                    <li><strong>Activity</strong> — match the detected or manually assigned activity.</li>
+                    <li><strong>Appearance</strong> — match solid or dashed track lines.</li>
+                </ul>
+                <p>Operators change to suit the selected item. Text fields support choices such as <strong>is</strong>, <strong>is not</strong>, <strong>contains</strong>, <strong>begins with</strong>, <strong>ends with</strong>, and <strong>is between</strong>. Dates and measurements support equality, greater-than, less-than, and range comparisons.</p>
+                <div class="callout"><strong>Waypoint conditions:</strong> Standalone waypoints do not have track measurements such as distance, time, elevation gain, or activity. To prevent contradictory conditions, selecting <strong>Waypoint</strong> removes incompatible track conditions, and Waypoint cannot be added to an existing group of track conditions.</div>
+                <p>After the filter is applied, an <strong>Advanced Filter Active</strong> indicator appears beneath the sidebar sorting controls, even if the Advanced Filter window is closed. Click the indicator to reopen the window. Click the adjacent close button to disable the Advanced Filter while preserving its conditions for later use. In the Advanced Filter window, click <strong>Clear</strong> to remove all conditions and disable the filter.</p>
 
                 <h3 id="tool-detect-activity">Detect Activity</h3>
                 <p>Select one or more tracks in the sidebar, then choose <strong>Tools &gt; Detect Activity</strong>. TrackAnalyzer checks each selected track's name for an activity keyword and assigns <strong>Hiking</strong> when no keyword is found. Existing automatic results are replaced; manual activity overrides are preserved.</p>
