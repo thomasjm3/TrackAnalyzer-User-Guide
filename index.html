@@ -468,7 +468,6 @@
                         <a href="#tools">Tools</a>
                         <ul class="nav-sublist">
                             <li><a href="#tool-advanced-filter">Advanced Filter</a></li>
-                            <li><a href="#tool-detect-activity">Detect Activity</a></li>
                             <li><a href="#tool-comparison-report">Comparison Report</a></li>
                             <li><a href="#tool-join-tracks">Join Tracks</a></li>
                             <li><a href="#tool-invert-track">Invert Track</a></li>
@@ -565,6 +564,7 @@
                     <li>Polygon, MultiPolygon, GeometryCollection, and unknown geometry objects are skipped. TrackAnalyzer reports how many unsupported objects were skipped after import.</li>
                     <li>If an imported track has no elevation data, TrackAnalyzer displays the track's name and asks whether to obtain elevations from the digital elevation model (DEM). Accepted DEM elevations are saved with the track in the TrackAnalyzer database.</li>
                     <li>Use Garmin transfer tools when a compatible device is connected.</li>
+                    <li>TrackAnalyzer automatically detects an activity for each imported track from keywords in its name. Activity metadata supplied by the imported file is preserved.</li>
                 </ul>
 
                 <h3>Choosing Objects to Import</h3>
@@ -660,6 +660,7 @@
                 <ul class="feature-list">
                     <li><strong>Waypoint detection</strong> — Any entry whose GPX file contains only a single GPS point (or only <code>&lt;wpt&gt;</code> waypoint elements) is reclassified as a waypoint. Its stored metrics are cleared and its waypoints array is rebuilt from the file.</li>
                     <li><strong>Track verification</strong> — Multi-point track entries have their binary coordinate cache (<code>.coords</code> file) regenerated, their distance/elevation/time metrics recalculated using the current smoothing settings, and their geographic bounding box recomputed from all track and waypoint coordinates.</li>
+                    <li><strong>Activity detection</strong> — Activities previously detected automatically are refreshed from each track's name. Imported activity metadata and manual activity overrides are preserved.</li>
                     <li><strong>Cache cleanup</strong> — Any stale coordinate cache that belongs to a now-reclassified waypoint entry is deleted.</li>
                 </ul>
 
@@ -686,7 +687,7 @@
 
                 <h3 style="margin-top: 20px;">Restore Selected Track(s)</h3>
                 <p>Use <strong>File &gt; Restore Selected Track(s)</strong> when you only want to repair or recalculate the tracks currently selected in the sidebar. This command performs the same kind of restore work as <strong>Restore Database…</strong>, but limits the operation to the selected GPX files.</p>
-                <p>TrackAnalyzer saves any unsaved edits first, then re-reads the selected files from disk, regenerates their coordinate caches, recalculates metrics and bounds, and updates waypoint classification when needed. This is faster than restoring the full database when only one track, or a small group of tracks, needs attention.</p>
+                <p>TrackAnalyzer saves any unsaved edits first, then re-reads the selected files from disk, regenerates their coordinate caches, recalculates metrics and bounds, updates waypoint classification when needed, and refreshes automatically detected activities. This is faster than restoring the full database when only one track, or a small group of tracks, needs attention.</p>
 
                 <div class="callout">Metrics are recalculated using the smoothing method and parameters currently active in <strong>Settings &gt; Track Processing</strong>. If you later change those settings, metrics will be updated automatically for affected tracks as usual.</div>
             </section>
@@ -732,11 +733,11 @@
                     <li><strong>Snowshoeing</strong> — <code>snowshoe</code>.</li>
                     <li><strong>Snow Ascent</strong> — <code>snow ascent</code>.</li>
                 </ul>
-                <p>If no recognized keyword appears in the name, TrackAnalyzer assigns <strong>Hiking</strong>. Imported activity metadata may be retained when a track supplies it.</p>
+                <p>If no recognized keyword appears in the name, TrackAnalyzer assigns <strong>Hiking</strong>. Detection runs automatically when tracks are imported and whenever selected tracks or the full database are restored. Imported activity metadata is retained when a track supplies it.</p>
 
                 <h3>Changing an Activity</h3>
                 <p>Right-click a single track and choose <strong>Edit Activity…</strong>. Select an activity to create a manual override, or choose <strong>Automatic (from track name)</strong> to remove the override and use name-based detection. A manual selection remains in effect when automatic detection is run again.</p>
-                <div class="callout"><strong>Tip:</strong> To change an automatically detected activity, rename the track to include the appropriate keyword and choose <strong>Tools &gt; Detect Activity</strong>, or set a manual override with <strong>Edit Activity…</strong>.</div>
+                <div class="callout"><strong>Tip:</strong> To refresh an automatically detected activity after renaming a track, choose <strong>File &gt; Restore Selected Track(s)</strong>. You can also set a manual override with <strong>Edit Activity…</strong>.</div>
             </section>
 
             <section class="section" id="sidebar">
@@ -866,10 +867,6 @@
                 <p>Operators change to suit the selected item. Text fields support choices such as <strong>is</strong>, <strong>is not</strong>, <strong>contains</strong>, <strong>begins with</strong>, <strong>ends with</strong>, and <strong>is between</strong>. Dates and measurements support equality, greater-than, less-than, and range comparisons.</p>
                 <div class="callout"><strong>Waypoint conditions:</strong> Standalone waypoints do not have track measurements such as distance, time, elevation gain, or activity. To prevent contradictory conditions, selecting <strong>Waypoint</strong> removes incompatible track conditions, and Waypoint cannot be added to an existing group of track conditions.</div>
                 <p>After the filter is applied, an <strong>Advanced Filter Active</strong> indicator appears beneath the sidebar sorting controls, even if the Advanced Filter window is closed. Click the indicator to reopen the window. Click the adjacent close button to disable the Advanced Filter while preserving its conditions for later use. In the Advanced Filter window, click <strong>Clear</strong> to remove all conditions and disable the filter.</p>
-
-                <h3 id="tool-detect-activity">Detect Activity</h3>
-                <p>Select one or more tracks in the sidebar, then choose <strong>Tools &gt; Detect Activity</strong>. TrackAnalyzer checks each selected track's name for an activity keyword and assigns <strong>Hiking</strong> when no keyword is found. Existing automatic results are replaced; manual activity overrides are preserved.</p>
-                <p>Choose <strong>Tools &gt; Classify Unclassified Tracks</strong> to apply the same name-based detection to every track that does not yet have an automatic classification or manual override. See <a href="#activities">Track Activities</a> for the recognized keywords and instructions for manual overrides.</p>
 
                 <h3 id="tool-comparison-report">Comparison Report</h3>
                 <p>Comparison Report presents the calculated statistics for two or more tracks side by side. Hold <kbd>&#x2318;</kbd> (<strong>Command</strong>) while clicking tracks in the sidebar to select them, then choose <strong>Tools &gt; Comparison Report</strong>. The report follows the current sidebar order and visually identifies the highest and lowest values where appropriate.</p>
